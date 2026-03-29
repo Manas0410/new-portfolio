@@ -1,22 +1,50 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { motion, useMotionValue, useSpring } from 'framer-motion';
 
 const CustomCursor: React.FC = () => {
   const cursorX = useMotionValue(-100);
   const cursorY = useMotionValue(-100);
+  const rotation = useMotionValue(0);
   
-  // Spring config for smooth trailing effect
-  const springConfig = { damping: 25, stiffness: 200, mass: 0.5 };
+  // Spring config for smooth trailing and rotation
+  const springConfig = { damping: 25, stiffness: 300, mass: 0.5 };
   const cursorXSpring = useSpring(cursorX, springConfig);
   const cursorYSpring = useSpring(cursorY, springConfig);
+  const smoothRotation = useSpring(rotation, { damping: 20, stiffness: 200, mass: 0.2 });
+
+  const lastX = useRef(0);
+  const lastY = useRef(0);
 
   const [isHovered, setIsHovered] = React.useState(false);
   const [hoverType, setHoverType] = React.useState<'link' | 'text' | 'magnetic' | ''>('');
 
   useEffect(() => {
     const moveCursor = (e: MouseEvent) => {
-      cursorX.set(e.clientX - 16); // Center offset
-      cursorY.set(e.clientY - 16); // Center offset
+      // Setup position (centered on 32x32)
+      cursorX.set(e.clientX - 16);
+      cursorY.set(e.clientY - 16);
+
+      // Setup rotation based on directional movement
+      const dx = e.clientX - lastX.current;
+      const dy = e.clientY - lastY.current;
+      
+      const distance = Math.sqrt(dx * dx + dy * dy);
+      
+      // Only update rotation if we moved a minimum distance to prevent jitter
+      if (distance > 2) {
+        // Add 90 because the SVG naturally points UP (which is -90deg in atan2)
+        const angle = Math.atan2(dy, dx) * (180 / Math.PI) + 90;
+        
+        // Prevent 360 spin wraparound
+        let deltaAngle = angle - (rotation.get() % 360);
+        if (deltaAngle > 180) deltaAngle -= 360;
+        if (deltaAngle < -180) deltaAngle += 360;
+        
+        rotation.set(rotation.get() + deltaAngle);
+        
+        lastX.current = e.clientX;
+        lastY.current = e.clientY;
+      }
     };
 
     const handleMouseOver = (e: MouseEvent) => {
@@ -61,37 +89,30 @@ const CustomCursor: React.FC = () => {
       window.removeEventListener('mousemove', moveCursor);
       window.removeEventListener('mouseover', handleMouseOver);
     };
-  }, [cursorX, cursorY]);
+  }, [cursorX, cursorY, rotation]);
 
-  // Define variants based on hover state
+  // Adjust scaling/effects depending on what we hover
   const variants = {
     default: {
-      width: 32,
-      height: 32,
-      backgroundColor: 'rgba(255, 255, 255, 0.1)',
-      border: '1px solid rgba(255, 255, 255, 0.5)',
+      scale: 1,
       mixBlendMode: 'normal' as any,
+      filter: 'drop-shadow(0px 0px 8px rgba(0,255,204,0.4))'
     },
     link: {
-      width: 64,
-      height: 64,
-      backgroundColor: 'rgba(255, 255, 255, 0.05)',
-      border: '1px solid var(--accent-blue)',
+      scale: 1.5,
       mixBlendMode: 'normal' as any,
+      filter: 'drop-shadow(0px 0px 15px rgba(0,255,204,0.8))'
     },
     magnetic: {
-      width: 48,
-      height: 48,
-      backgroundColor: 'transparent',
-      border: '2px solid var(--accent-purple)',
+      scale: 1.3,
       mixBlendMode: 'normal' as any,
+      filter: 'drop-shadow(0px 0px 10px rgba(255,0,85,0.6))'
     },
     text: {
-      width: 120,
-      height: 120,
-      backgroundColor: 'rgba(255, 255, 255, 0.05)',
-      border: 'none',
+      scale: 0.8,
+      opacity: 0.5,
       mixBlendMode: 'difference' as any,
+      filter: 'none'
     }
   };
 
@@ -102,54 +123,46 @@ const CustomCursor: React.FC = () => {
         style={{
           x: cursorXSpring,
           y: cursorYSpring,
+          rotate: smoothRotation
         }}
         variants={variants}
         animate={isHovered ? hoverType : 'default'}
-        transition={{ type: 'spring', damping: 25, stiffness: 300, mass: 0.5 }}
-      />
+        transition={{ scale: { type: 'spring', damping: 20, stiffness: 300 } }}
+      >
+        <svg 
+          width="32" 
+          height="32" 
+          viewBox="0 0 24 24" 
+          fill="none" 
+          stroke="var(--accent-blue)" 
+          strokeWidth="1.5"
+          strokeLinecap="round" 
+          strokeLinejoin="round" 
+        >
+          {/* Main spaceship fuselage pointing UP */}
+          <path d="M12 2L2 22l10-5 10 5L12 2z" fill="rgba(0, 255, 204, 0.2)" />
+          {/* Glowing Engine thruster */}
+          <path d="M12 17v5" stroke="#ff0055" strokeWidth="2.5" />
+        </svg>
+      </motion.div>
       
-      {/* Tiny center dot */}
-      <motion.div
-        className="cursor-dot"
-        style={{
-          x: useSpring(cursorX, { damping: 40, stiffness: 400 }),
-          y: useSpring(cursorY, { damping: 40, stiffness: 400 }),
-        }}
-        animate={{
-          opacity: isHovered && hoverType === 'text' ? 0 : 1,
-          scale: isHovered ? 0.5 : 1
-        }}
-      />
-
       <style>{`
         .custom-cursor {
           position: fixed;
           top: 0;
           left: 0;
-          border-radius: 50%;
+          width: 32px;
+          height: 32px;
           pointer-events: none;
           z-index: 9999;
-          transform: translate(-50%, -50%);
+          transform-origin: center;
           display: flex;
           align-items: center;
           justify-content: center;
-          backdrop-filter: blur(2px);
-        }
-        
-        .cursor-dot {
-          position: fixed;
-          top: 14px;
-          left: 14px;
-          width: 4px;
-          height: 4px;
-          background-color: var(--text-primary);
-          border-radius: 50%;
-          pointer-events: none;
-          z-index: 10000;
         }
 
         @media (max-width: 768px) {
-          .custom-cursor, .cursor-dot {
+          .custom-cursor {
             display: none;
           }
         }

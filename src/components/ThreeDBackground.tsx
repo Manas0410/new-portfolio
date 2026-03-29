@@ -54,6 +54,42 @@ const SingularityCore = () => {
   );
 };
 
+// Subtle idle zoom effect for the background stars
+const SlowZoomStars = () => {
+  const groupRef = useRef<THREE.Group>(null);
+  const { camera } = useThree();
+  const localZ = useRef(0);
+
+  useFrame((_, delta) => {
+    if (groupRef.current) {
+      // Very slow constant forward movement
+      localZ.current += delta * 5;
+      
+      // Loop the starfield seamlessly
+      if (localZ.current > 50) {
+        localZ.current = 0;
+      }
+      
+      // Bind the grouped stars to the camera so they remain in place as the user scrolls
+      groupRef.current.position.z = camera.position.z + localZ.current;
+      groupRef.current.position.x = camera.position.x;
+      groupRef.current.position.y = camera.position.y;
+    }
+  });
+
+  return (
+    <group ref={groupRef}>
+      {/* Two layers of stars spaced out to prevent visual popping when looping */}
+      <group position={[0, 0, -50]}>
+        <Stars radius={100} depth={50} count={3000} factor={7} saturation={0} fade speed={1.5} />
+      </group>
+      <group position={[0, 0, -100]}>
+        <Stars radius={100} depth={50} count={3000} factor={7} saturation={0} fade speed={1.5} />
+      </group>
+    </group>
+  );
+};
+
 // Controls the Hyper-Drive Camera
 const CameraRig = () => {
   const { scrollYProgress } = useScroll();
@@ -85,8 +121,8 @@ const ThreeDBackground: React.FC = () => {
           <spotLight position={[10, 10, 10]} angle={0.15} penumbra={1} intensity={1} color="#00ffcc" />
           <pointLight position={[-10, -10, -10]} intensity={1} color="#ff0055" />
           
-          {/* Deep Space Starfield */}
-          <Stars radius={100} depth={50} count={6000} factor={7} saturation={0} fade speed={1.5} />
+          {/* Deep Space Starfield with idle slow zoom */}
+          <SlowZoomStars />
           
           <SingularityCore />
           <CameraRig />

@@ -22,7 +22,7 @@ const Hero: React.FC = () => {
       ScrollTrigger.create({
         trigger: containerRef.current,
         start: "top top",
-        end: "+=150%", // Scroll distance for the animation
+        end: "+=80%", // Reduced scroll distance to bring Experience up faster
         pin: true,
         scrub: 1,
         animation: gsap.timeline()
