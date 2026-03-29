@@ -9,7 +9,7 @@ export const PERSONAL_INFO = {
   name: "Manas Srivastava",
   title: "Full Stack Engineer (React + Python/Django) | AI Engineer",
   experience_years: "5+",
-  bio: "Full Stack Engineer with 5+ years of experience building scalable web applications across frontend and backend using React, TypeScript, Node.js, Python, Django, and PostgreSQL. Recently focused on AI-driven applications, including building RAG systems using LangChain, vector databases, and LLM integrations. Experienced in designing end-to-end systems from UI to APIs, implementing scalable architectures, and optimizing performance for high-traffic platforms in BFSI, cybersecurity, and e-commerce domains. Currently working on AI-powered solutions at Strobes, developing intelligent data retrieval and automation systems leveraging LLMs.",
+  bio: "Full Stack Engineer (5+ yrs) building scalable apps with React, Node.js, and Django. Recently focused on AI-driven applications, including building RAG systems using LangChain, vector databases, and LLM integrations. Experienced in designing end-to-end systems from UI to APIs, implementing scalable architectures, and optimizing performance for high-traffic platforms in BFSI, cybersecurity, and e-commerce domains. Currently working on AI-powered solutions at Strobes, developing intelligent data retrieval and automation systems leveraging LLMs.",
   contact: {
     email: "manasshrivastava0410@gmail.com",
     phone: "+91 7007022949",

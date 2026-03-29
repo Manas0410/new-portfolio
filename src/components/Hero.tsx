@@ -5,113 +5,16 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Download, BrainCircuit } from 'lucide-react';
 import { PERSONAL_INFO } from '../data/content';
 import resumePdf from '../assets/ms_fa.pdf';
+import ThreeDBackground from './ThreeDBackground';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const NeuralNetworkBackground: React.FC = () => {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-
-    let width = canvas.width = window.innerWidth;
-    let height = canvas.height = window.innerHeight;
-
-    let particles: { x: number; y: number; vx: number; vy: number }[] = [];
-    const particleCount = Math.min(Math.floor((width * height) / 10000), 100);
-    
-    for (let i = 0; i < particleCount; i++) {
-      particles.push({
-        x: Math.random() * width,
-        y: Math.random() * height,
-        vx: (Math.random() - 0.5) * 0.7,
-        vy: (Math.random() - 0.5) * 0.7,
-      });
-    }
-
-    let animationFrameId: number;
-    let mouse = { x: -1000, y: -1000 };
-
-    const onMouseMove = (e: MouseEvent) => {
-      mouse.x = e.clientX;
-      mouse.y = e.clientY;
-    };
-
-    window.addEventListener('mousemove', onMouseMove);
-
-    const onResize = () => {
-      width = canvas.width = window.innerWidth;
-      height = canvas.height = window.innerHeight;
-    };
-    window.addEventListener('resize', onResize);
-
-    const draw = () => {
-      ctx.clearRect(0, 0, width, height);
-      
-      for (let i = 0; i < particles.length; i++) {
-        let p = particles[i];
-        
-        p.x += p.vx;
-        p.y += p.vy;
-
-        if (p.x < 0 || p.x > width) p.vx *= -1;
-        if (p.y < 0 || p.y > height) p.vy *= -1;
-
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, 1.5, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(120, 160, 255, 0.5)';
-        ctx.fill();
-
-        for (let j = i + 1; j < particles.length; j++) {
-          let p2 = particles[j];
-          let dx = p.x - p2.x;
-          let dy = p.y - p2.y;
-          let dist = Math.sqrt(dx * dx + dy * dy);
-
-          if (dist < 150) {
-            ctx.beginPath();
-            ctx.moveTo(p.x, p.y);
-            ctx.lineTo(p2.x, p2.y);
-            ctx.strokeStyle = `rgba(120, 160, 255, ${0.15 - dist / 1000})`;
-            ctx.stroke();
-          }
-        }
-
-        // Mouse connection
-        let dx = p.x - mouse.x;
-        let dy = p.y - mouse.y;
-        let dist = Math.sqrt(dx * dx + dy * dy);
-        if (dist < 200) {
-          ctx.beginPath();
-          ctx.moveTo(p.x, p.y);
-          ctx.lineTo(mouse.x, mouse.y);
-          ctx.strokeStyle = `rgba(0, 255, 200, ${0.4 - dist / 500})`;
-          ctx.lineWidth = 1.5;
-          ctx.stroke();
-          ctx.lineWidth = 1;
-        }
-      }
-
-      animationFrameId = requestAnimationFrame(draw);
-    };
-
-    draw();
-
-    return () => {
-      window.removeEventListener('mousemove', onMouseMove);
-      window.removeEventListener('resize', onResize);
-      cancelAnimationFrame(animationFrameId);
-    };
-  }, []);
-
-  return <canvas ref={canvasRef} className="absolute inset-0 z-0 opacity-40 mix-blend-screen transition-opacity duration-1000" />;
-};
-
 const Hero: React.FC = () => {
   const containerRef = useRef<HTMLDivElement>(null);
+
+
+
+
   
   // Apple-style scroll animation logic
   useEffect(() => {
@@ -141,10 +44,6 @@ const Hero: React.FC = () => {
             y: "50vh",
             borderRadius: "0%",
             ease: "power1.inOut"
-          }, 0)
-          .to("canvas", {
-            opacity: 0,
-            ease: "power2.inOut"
           }, 0)
       });
     }, containerRef);
@@ -178,11 +77,11 @@ const Hero: React.FC = () => {
       ref={containerRef} 
       className="relative h-screen w-full flex items-center justify-center overflow-hidden"
     >
-      {/* Dynamic Background Elements / Abstract Shape mapped to scroll */}
+      {/* Dynamic Background Elements */}
       <div className="absolute inset-0 z-0 flex items-center justify-center pointer-events-none">
-        <NeuralNetworkBackground />
-        <div className="abstract-shape w-64 h-64 md:w-96 md:h-96 rounded-full bg-gradient-to-tr from-accent-blue/20 to-accent-purple/20 blur-3xl opacity-60" />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full bg-[radial-gradient(circle_at_center,transparent_0%,var(--primary)_70%)]" />
+        <ThreeDBackground />
+        {/* Subtle radial overlay for text readability across different screen sizes */}
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] bg-[radial-gradient(circle_at_center,rgba(0,0,0,0.3)_0%,transparent_70%)]" />
       </div>
 
       <div className="container relative z-10 flex flex-col items-center justify-center text-center mt-20 pointer-events-none">
@@ -229,7 +128,7 @@ const Hero: React.FC = () => {
             transition={{ duration: 1, delay: 1.2 }}
             className="text-gray-400 text-lg md:text-xl leading-relaxed max-w-2xl text-balance pointer-events-auto"
           >
-            <span className="text-white font-medium">Full Stack Engineer</span> with 5+ years of experience building scalable web applications using React, TypeScript, Node.js, and Django. Recently focused on <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00ffcc] to-[#3366ff] font-bold">AI-driven solutions</span>, including <span className="text-white font-medium">RAG systems</span>, <span className="text-white font-medium">LLM integrations</span>, and <span className="text-white font-medium">vector databases</span>. Experienced in end-to-end system design, performance optimization, and delivering high-impact products across BFSI, cybersecurity, and e-commerce domains.
+            <span className="text-white font-medium">Full Stack Engineer</span> with 5+ years of experience building scalable web applications using React, TypeScript, Node.js, Python, and Django. Recently focused on <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00ffcc] to-[#3366ff] font-bold">AI-driven solutions</span>, including <span className="text-white font-medium">RAG systems</span>, <span className="text-white font-medium">LLM integrations</span>, and <span className="text-white font-medium">vector databases</span>.
           </motion.p>
 
           <motion.div

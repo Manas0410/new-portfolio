@@ -1,0 +1,101 @@
+import React, { useRef } from 'react';
+import { Canvas, useFrame } from '@react-three/fiber';
+import { Stars, Sparkles } from '@react-three/drei';
+import * as THREE from 'three';
+
+const SingularityCore = () => {
+  const groupRef = useRef<THREE.Group>(null);
+  
+  useFrame((state) => {
+    if (groupRef.current) {
+      groupRef.current.rotation.y += 0.002;
+      groupRef.current.rotation.x += 0.001;
+      
+      // Gentle floating effect tied to clock
+      groupRef.current.position.y = Math.sin(state.clock.elapsedTime * 0.5) * 0.2;
+    }
+  });
+
+  return (
+    <group ref={groupRef}>
+      {/* Inner dark core */}
+      <mesh>
+        <icosahedronGeometry args={[2, 0]} />
+        <meshStandardMaterial color="#050510" roughness={0.2} metalness={0.8} />
+      </mesh>
+      
+      {/* Outer Glowing Wireframe */}
+      <mesh scale={1.2}>
+        <icosahedronGeometry args={[2, 1]} />
+        <meshStandardMaterial 
+          color="#00ffcc" 
+          emissive="#00ffcc"
+          emissiveIntensity={2}
+          wireframe
+          transparent
+          opacity={0.3}
+        />
+      </mesh>
+      
+      {/* Distant larger fragmented frame */}
+      <mesh scale={1.5}>
+        <icosahedronGeometry args={[2, 2]} />
+        <meshStandardMaterial 
+          color="#ff0055" 
+          emissive="#ff0055"
+          emissiveIntensity={0.5}
+          wireframe
+          transparent
+          opacity={0.1}
+        />
+      </mesh>
+
+      {/* Orbiting data streams */}
+      <Sparkles count={500} scale={12} size={3} color="#00ffcc" opacity={0.6} speed={0.4} />
+      <Sparkles count={300} scale={15} size={4} color="#ff0055" opacity={0.4} speed={0.2} />
+      
+      {/* Core light emission */}
+      <pointLight distance={10} intensity={2} color="#00ffcc" />
+    </group>
+  );
+};
+
+// Reacts to mouse pointer smoothly without full orbit controls to keep the experience cinematic
+const CameraRig = () => {
+  useFrame((state) => {
+    // MathUtils.lerp smoothly interpolates the camera position towards the mouse pointer
+    state.camera.position.x = THREE.MathUtils.lerp(state.camera.position.x, (state.pointer.x * 2), 0.03);
+    state.camera.position.y = THREE.MathUtils.lerp(state.camera.position.y, (state.pointer.y * 2), 0.03);
+    state.camera.lookAt(0, 0, 0);
+  });
+  return null;
+}
+
+const ThreeDBackground: React.FC = () => {
+  return (
+    <div className="absolute inset-0 z-0 bg-[#020205]">
+      {/* The pointer-events-auto is crucial so the canvas can capture mouse move events for the camera raycaster */}
+      <div className="absolute inset-0 z-0 pointer-events-auto">
+        <Canvas camera={{ position: [0, 0, 8], fov: 45 }} gl={{ antialias: true, alpha: false }}>
+          <color attach="background" args={['#020205']} />
+          
+          {/* Lighting Setup */}
+          <ambientLight intensity={0.2} />
+          <spotLight position={[10, 10, 10]} angle={0.15} penumbra={1} intensity={1} color="#00ffcc" />
+          <pointLight position={[-10, -10, -10]} intensity={1} color="#ff0055" />
+          
+          {/* Deep Space Starfield */}
+          <Stars radius={100} depth={50} count={6000} factor={7} saturation={0} fade speed={1.5} />
+          
+          <SingularityCore />
+          <CameraRig />
+        </Canvas>
+      </div>
+      
+      {/* Cinematic vignette overlay so the text pops and the edges feel deep */}
+      <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_center,transparent_0%,#020205_100%)] opacity-40 z-10" />
+    </div>
+  );
+};
+
+export default ThreeDBackground;
