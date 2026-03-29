@@ -12,7 +12,7 @@ export const PERSONAL_INFO = {
   bio: "Full Stack Engineer with 5+ years of experience building scalable web applications across frontend and backend using React, TypeScript, Node.js, Python, Django, and PostgreSQL. Recently focused on AI-driven applications, including building RAG systems using LangChain, vector databases, and LLM integrations. Experienced in designing end-to-end systems from UI to APIs, implementing scalable architectures, and optimizing performance for high-traffic platforms in BFSI, cybersecurity, and e-commerce domains. Currently working on AI-powered solutions at Strobes, developing intelligent data retrieval and automation systems leveraging LLMs.",
   contact: {
     email: "manasshrivastava0410@gmail.com",
-    phone: "7007022949",
+    phone: "+91 7007022949",
     linkedin: "https://linkedin.com/in/manas0410",
     github: "https://github.com/Manas0410",
   },
@@ -86,6 +86,7 @@ export const PROJECTS = [
     tech_stack: ["React.js", "TypeScript", "Django", "PostgreSQL", "LangChain", "RAG", "LLM APIs"],
     role: "Senior Developer",
     domain: "Cyber Security & AI",
+    link:'https://strobes.co/'
   },
   {
     id: "woolworths",
@@ -96,6 +97,7 @@ export const PROJECTS = [
     tech_stack: ["React.js", "Redux", "Redux-Saga", "Node.js", "Express.js", "AWS", "Docker"],
     role: "Full Stack Developer",
     domain: "E-Commerce",
+    link:'https://www.woolworths.com.au/'
   },
   {
     id: "evonext",
@@ -117,16 +119,6 @@ export const PROJECTS = [
     role: "Full Stack Developer",
     domain: "Business Continuity, Disaster Recovery",
   },
-  {
-    id: "company-websites",
-    title: "Company Websites & Landing Pages",
-    short_desc: "Dynamic Marketing & Product Sites",
-    description:
-      "Built responsive, dynamic, and high-performance company websites and landing pages for products including Strobes (strobes.co) and EvoNext (evonext.ai). Focused on smooth UI animations, SEO best practices, and pixel-perfect adherence to Figma designs.",
-    tech_stack: ["React.js", "Tailwind CSS", "UI Animations", "Figma"],
-    role: "Frontend Engineer",
-    domain: "Web Development",
-  }
 ];
 
 export const SKILLS = {

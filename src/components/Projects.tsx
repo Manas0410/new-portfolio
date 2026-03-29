@@ -66,9 +66,11 @@ const Projects: React.FC = () => {
                   <span className="text-xs font-mono text-accent-blue bg-blue-500/10 px-3 py-1 rounded-full border border-blue-500/20">
                     {project.domain}
                   </span>
-                  <div className="w-10 h-10 rounded-full bg-white/5 backdrop-blur-md flex items-center justify-center opacity-0 group-hover:opacity-100 -translate-y-4 group-hover:translate-y-0 transition-all duration-300">
-                    <ExternalLink size={16} className="text-white" />
-                  </div>
+                  {'link' in project && project.link && (
+                    <div className="w-10 h-10 rounded-full bg-white/5 backdrop-blur-md flex items-center justify-center opacity-0 group-hover:opacity-100 -translate-y-4 group-hover:translate-y-0 transition-all duration-300">
+                      <ExternalLink size={16} className="text-white" />
+                    </div>
+                  )}
                 </div>
                 
                 <h3 className="text-3xl font-display font-bold text-white mb-2 tracking-tight drop-shadow-lg">
@@ -158,12 +160,19 @@ const Projects: React.FC = () => {
                     </div>
                   </div>
                   
-                  {/* Action Buttons (placeholders for real links if any exist in the future) */}
-                  <div className="pt-4 border-t border-white/10 flex gap-4 mt-auto">
-                    <button className="flex-1 py-3 px-4 bg-white text-black font-semibold rounded-xl flex items-center justify-center gap-2 hover:bg-gray-200 transition-colors magnetic-element cursor-none">
-                      <ExternalLink size={16} /> Live View
-                    </button>
-                  </div>
+                  {/* Action Buttons */}
+                  {'link' in selectedProject && selectedProject.link && (
+                    <div className="pt-4 border-t border-white/10 flex gap-4 mt-auto">
+                      <a 
+                        href={selectedProject.link as string}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="flex-1 py-3 px-4 bg-white text-black font-semibold rounded-xl flex items-center justify-center gap-2 hover:bg-gray-200 transition-colors magnetic-element cursor-pointer"
+                      >
+                        <ExternalLink size={16} /> View Project
+                      </a>
+                    </div>
+                  )}
                 </div>
 
               </div>

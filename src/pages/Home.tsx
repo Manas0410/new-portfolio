@@ -14,10 +14,11 @@ const Home: React.FC = () => {
 
   return (
     <main className="w-full bg-primary relative selection:bg-accent-blue/30 selection:text-white">
+      <div  id="home" ></div>
       <Hero />
       
       {/* Spacer to allow scrolling past the pinned Hero */}
-      <div className="h-[50vh] w-full bg-transparent" />
+      {/* <div className="h-[50vh] w-full bg-transparent" /> */}
       
       <Experience />
       
