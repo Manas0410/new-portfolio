@@ -5,6 +5,7 @@ import Skills from '../components/Skills';
 import Projects from '../components/Projects';
 import Contact from '../components/Contact';
 import Footer from '../components/Footer';
+import ThreeDBackground from '../components/ThreeDBackground';
 
 const Home: React.FC = () => {
   // Ensure Lenis scroll doesn't trap if starting midway
@@ -13,12 +14,24 @@ const Home: React.FC = () => {
   }, []);
 
   return (
-    <main className="w-full bg-primary relative selection:bg-accent-blue/30 selection:text-white">
-      <div  id="home" ></div>
-      <Hero />
+    <main className="w-full bg-transparent relative selection:bg-accent-blue/30 selection:text-white">
+      {/* Global Spaceship Background */}
+      <ThreeDBackground />
       
-      {/* Spacer to allow scrolling past the pinned Hero */}
-      {/* <div className="h-[50vh] w-full bg-transparent" /> */}
+      {/* Sci-Fi HUD Overlay */}
+      <div className="fixed inset-0 pointer-events-none z-50 border-[1px] border-white/5 opacity-50 transition-opacity duration-1000">
+        <div className="absolute top-8 left-8 w-16 h-16 border-t-2 border-l-2 border-accent-blue/40" />
+        <div className="absolute top-8 right-8 w-16 h-16 border-t-2 border-r-2 border-accent-blue/40" />
+        <div className="absolute bottom-8 left-8 w-16 h-16 border-b-2 border-l-2 border-accent-blue/40" />
+        <div className="absolute bottom-8 right-8 w-16 h-16 border-b-2 border-r-2 border-accent-blue/40" />
+      </div>
+
+      <div className="relative z-10">
+        <div id="home" ></div>
+        <Hero />
+        
+        {/* Spacer to allow scrolling past the pinned Hero */}
+        {/* <div className="h-[50vh] w-full bg-transparent" /> */}
       
       <Experience />
       
@@ -34,7 +47,8 @@ const Home: React.FC = () => {
       
       <Contact />
       
-      <Footer />
+        <Footer />
+      </div>
     </main>
   );
 };

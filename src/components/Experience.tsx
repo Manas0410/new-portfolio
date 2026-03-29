@@ -61,7 +61,7 @@ const Experience: React.FC = () => {
                 <div key={exp.id} className="relative flex flex-col md:flex-row items-center justify-between w-full">
                   
                   {/* Timeline Node */}
-                  <div className="absolute left-4 md:left-1/2 w-8 h-8 rounded-full bg-primary border-2 border-white/20 -translate-x-1/2 flex items-center justify-center z-10 glass-panel">
+                  <div className="absolute left-4 md:left-1/2 w-8 h-8 rounded-full bg-black/40 backdrop-blur-md border border-white/20 -translate-x-1/2 flex items-center justify-center z-10 glass-panel">
                     <Briefcase size={14} className="text-gray-400" />
                   </div>
 

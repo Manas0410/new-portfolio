@@ -1,7 +1,8 @@
 import React, { useRef } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
+import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { Stars, Sparkles } from '@react-three/drei';
 import * as THREE from 'three';
+import { useScroll } from 'framer-motion';
 
 const SingularityCore = () => {
   const groupRef = useRef<THREE.Group>(null);
@@ -10,21 +11,17 @@ const SingularityCore = () => {
     if (groupRef.current) {
       groupRef.current.rotation.y += 0.002;
       groupRef.current.rotation.x += 0.001;
-      
-      // Gentle floating effect tied to clock
       groupRef.current.position.y = Math.sin(state.clock.elapsedTime * 0.5) * 0.2;
     }
   });
 
   return (
     <group ref={groupRef}>
-      {/* Inner dark core */}
       <mesh>
         <icosahedronGeometry args={[2, 0]} />
         <meshStandardMaterial color="#050510" roughness={0.2} metalness={0.8} />
       </mesh>
       
-      {/* Outer Glowing Wireframe */}
       <mesh scale={1.2}>
         <icosahedronGeometry args={[2, 1]} />
         <meshStandardMaterial 
@@ -37,7 +34,6 @@ const SingularityCore = () => {
         />
       </mesh>
       
-      {/* Distant larger fragmented frame */}
       <mesh scale={1.5}>
         <icosahedronGeometry args={[2, 2]} />
         <meshStandardMaterial 
@@ -50,30 +46,35 @@ const SingularityCore = () => {
         />
       </mesh>
 
-      {/* Orbiting data streams */}
       <Sparkles count={500} scale={12} size={3} color="#00ffcc" opacity={0.6} speed={0.4} />
       <Sparkles count={300} scale={15} size={4} color="#ff0055" opacity={0.4} speed={0.2} />
       
-      {/* Core light emission */}
       <pointLight distance={10} intensity={2} color="#00ffcc" />
     </group>
   );
 };
 
-// Reacts to mouse pointer smoothly without full orbit controls to keep the experience cinematic
+// Controls the Hyper-Drive Camera
 const CameraRig = () => {
+  const { scrollYProgress } = useScroll();
+  const { camera } = useThree();
+
   useFrame((state) => {
-    // MathUtils.lerp smoothly interpolates the camera position towards the mouse pointer
-    state.camera.position.x = THREE.MathUtils.lerp(state.camera.position.x, (state.pointer.x * 2), 0.03);
-    state.camera.position.y = THREE.MathUtils.lerp(state.camera.position.y, (state.pointer.y * 2), 0.03);
-    state.camera.lookAt(0, 0, 0);
+    // Scroll progress maps from 0 (top) to 1 (bottom).
+    // We plunge deep into the Z-axis as we scroll down to simulate traveling forward through space
+    const targetZ = 8 - (scrollYProgress.get() * 80); // travel 80 units deep
+    
+    camera.position.z = THREE.MathUtils.lerp(camera.position.z, targetZ, 0.05);
+    camera.position.x = THREE.MathUtils.lerp(camera.position.x, (state.pointer.x * 2), 0.03);
+    camera.position.y = THREE.MathUtils.lerp(camera.position.y, (state.pointer.y * 2), 0.03);
+    camera.lookAt(0, 0, targetZ - 10);
   });
   return null;
 }
 
 const ThreeDBackground: React.FC = () => {
   return (
-    <div className="absolute inset-0 z-0 bg-[#020205]">
+    <div className="fixed inset-0 z-0 bg-[#020205]">
       {/* The pointer-events-auto is crucial so the canvas can capture mouse move events for the camera raycaster */}
       <div className="absolute inset-0 z-0 pointer-events-auto">
         <Canvas camera={{ position: [0, 0, 8], fov: 45 }} gl={{ antialias: true, alpha: false }}>

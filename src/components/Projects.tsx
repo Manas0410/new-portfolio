@@ -54,7 +54,7 @@ const Projects: React.FC = () => {
               className="group cursor-none relative rounded-3xl overflow-hidden glass-panel border border-white/5 hover:border-white/20 transition-all duration-500 magnetic-element h-[400px] flex flex-col justify-end p-8"
             >
               {/* Abstract Background mapped to domain */}
-              <div className="absolute inset-0 z-0 overflow-hidden bg-[#111]">
+              <div className="absolute inset-0 z-0 overflow-hidden bg-black/20 backdrop-blur-md">
                 <div className={`absolute -inset-10 bg-gradient-to-tr ${getGradient(project.domain)} opacity-50 blur-3xl group-hover:scale-110 group-hover:opacity-80 transition-all duration-700 ease-out`} />
                 {/* Subtle grid pattern overlay */}
                 <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iMSIgY3k9IjEiIHI9IjEiIGZpbGw9InJnYmEoMjU1LCAyNTUsLCAyNTUsICAwLjA1KSIvPjwvc3ZnPg==')] opacity-30 mask-image-linear-gradient-to-b" />
@@ -113,10 +113,10 @@ const Projects: React.FC = () => {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 50, scale: 0.95 }}
               transition={{ type: "spring", damping: 25, stiffness: 200 }}
-              className="fixed inset-4 md:inset-x-0 md:inset-y-[5vh] md:mx-auto md:w-full md:max-w-4xl z-[110] bg-[#111] rounded-3xl border border-white/10 overflow-hidden flex flex-col shadow-2xl"
+              className="fixed inset-4 md:inset-x-0 md:inset-y-[5vh] md:mx-auto md:w-full md:max-w-4xl z-[110] bg-black/40 backdrop-blur-2xl rounded-3xl border border-white/10 overflow-hidden flex flex-col shadow-2xl"
             >
               {/* Modal Header/Hero */}
-              <div className="relative h-48 md:h-64 flex-shrink-0 bg-[#0a0a0a] overflow-hidden">
+              <div className="relative h-48 md:h-64 flex-shrink-0 bg-black/20 overflow-hidden">
                 <div className={`absolute -inset-20 bg-gradient-to-tr ${getGradient(selectedProject.domain)} opacity-30 blur-3xl`} />
                 <button 
                   onClick={() => setSelectedProject(null)}

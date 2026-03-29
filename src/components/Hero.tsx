@@ -5,7 +5,6 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Download, BrainCircuit } from 'lucide-react';
 import { PERSONAL_INFO } from '../data/content';
 import resumePdf from '../assets/ms_fa.pdf';
-import ThreeDBackground from './ThreeDBackground';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -79,9 +78,8 @@ const Hero: React.FC = () => {
     >
       {/* Dynamic Background Elements */}
       <div className="absolute inset-0 z-0 flex items-center justify-center pointer-events-none">
-        <ThreeDBackground />
-        {/* Subtle radial overlay for text readability across different screen sizes */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] bg-[radial-gradient(circle_at_center,rgba(0,0,0,0.3)_0%,transparent_70%)]" />
+        {/* Subtle radial overlay for text readability specifically in the Hero cockpit */}
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] bg-[radial-gradient(circle_at_center,rgba(0,0,0,0.5)_0%,transparent_70%)]" />
       </div>
 
       <div className="container relative z-10 flex flex-col items-center justify-center text-center mt-20 pointer-events-none">
